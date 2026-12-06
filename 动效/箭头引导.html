@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>箭头引导</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center;
+  padding: 28px 20px; overflow-x: hidden; background-color: #19172c;
+  background-image:
+    radial-gradient(ellipse at 50% 57%, #59448956, transparent 69%),
+    linear-gradient(#b0a2e111 1px, transparent 1px),
+    linear-gradient(90deg, #b0a2e111 1px, transparent 1px);
+  background-size: auto, 30px 30px, 30px 30px;
+}
+main { width: 100%; display: grid; place-items: center; }
+</style>
+</head>
+<body><main>
+<style>
+[data-wm="button-arrow"] {
+  --wm-duration: 190ms;
+  --wm-ease: cubic-bezier(.22,.72,.25,1);
+  --wm-accent: var(--fw-accent, #c4afff);
+  color: var(--fw-ink, #f7f3ff);
+  font: var(--fw-body, 16px)/1.5 var(--fw-font-body, system-ui, sans-serif);
+  text-align: center; width: min(100%, 460px); margin-inline: auto;
+}
+[data-wm="button-arrow"] *, [data-wm="button-arrow"] *::before, [data-wm="button-arrow"] *::after { box-sizing: border-box; }
+[data-wm="button-arrow"] [hidden] { display: none !important; }
+[data-wm="button-arrow"] :is(h2, p) { margin: 0 0 8px; }
+[data-wm="button-arrow"] h2 {
+  font-family: var(--fw-font-display, inherit); font-size: clamp(26px, 8vw, 53px);
+  line-height: 1.12; letter-spacing: -.045em; overflow-wrap: anywhere;
+}
+[data-wm="button-arrow"] :is(.tag,.muted,.chip,.destination) { font-size: max(14px, var(--fw-small, 14px)); }
+[data-wm="button-arrow"] .tag { color: var(--wm-accent); font-weight: 720; }
+[data-wm="button-arrow"] .muted { color: var(--fw-muted, #c5c2da); }
+[data-wm="button-arrow"] .tile {
+  display: grid; gap: 5px; width: min(100%, 285px); text-align: left; padding: 16px;
+  border: 1px solid var(--fw-border, #50506e); border-radius: var(--fw-radius, 16px);
+  background: var(--fw-surface, #26263f); color: inherit; text-decoration: none;
+}
+[data-wm="button-arrow"] a.tile { margin: 0 auto; }
+[data-wm="button-arrow"] .tile strong { font-size: 19px; }
+[data-wm="button-arrow"] .tile p { margin: 0; }
+[data-wm="button-arrow"] a { color: var(--fw-link, #e0d6ff); }
+[data-wm="button-arrow"] :is(button,.action,summary,.chip) {
+  padding: 8px 13px; border-radius: var(--fw-radius, 10px);
+  border: 1px solid var(--fw-control, #77739c); font: inherit;
+}
+[data-wm="button-arrow"] :is(button,.action,summary) { min-height: 40px; cursor: pointer; }
+[data-wm="button-arrow"] :is(button,.action) {
+  background: var(--fw-action, #d8c8ff); color: var(--fw-on-action, #1e1238);
+  font-weight: 690; text-decoration: none; display: inline-block;
+}
+[data-wm="button-arrow"] summary { width: fit-content; max-width: 100%; margin: 0 auto; }
+[data-wm="button-arrow"] .chip { display: inline-block; text-decoration: none; }
+[data-wm="button-arrow"] .strip { display: flex; gap: 6px; align-items: center; justify-content: center; flex-wrap: wrap; }
+[data-wm="button-arrow"] .destination { display: none; margin-top: 12px; color: var(--fw-muted, #c5c2da); }
+[data-wm="button-arrow"] .destination:target, [data-wm="button-arrow"] .destination:focus { display: block; }
+[data-wm="button-arrow"] :focus-visible { outline: 2px solid var(--fw-focus, #d5f38a); outline-offset: 3px; }
+[data-wm="button-arrow"] summary::marker { color: var(--wm-accent); }
+[data-wm="button-arrow"] :is(button,.chip) { border-color: var(--wm-accent); }
+[data-wm="button-arrow"] .lead p { color: var(--wm-accent); }
+
+[data-wm="button-arrow"] .arrow span { color: var(--wm-accent); display: inline-block; transition: transform var(--wm-duration) var(--wm-ease); }
+[data-wm="button-arrow"] .arrow { background: var(--fw-surface, #26263f); color: var(--fw-ink, #f7f3ff); }
+@media (hover: hover) { [data-wm="button-arrow"] .arrow:hover span { transform: translateX(4px); } }
+[data-wm="button-arrow"] .arrow:focus-visible span { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { [data-wm="button-arrow"] .arrow:is(:hover,:focus-visible) span { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-wm="button-arrow"], [data-wm="button-arrow"] *, [data-wm="button-arrow"] *::before, [data-wm="button-arrow"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+<section data-wm="button-arrow">
+<a class="action arrow" href="#wm-offer-target">查看服务 <span aria-hidden="true">→</span></a>
+<p id="wm-offer-target" class="destination" tabindex="-1">服务包括诊断、设计和交付。</p>
+</section>
+
+</main>
+</body>
+</html>

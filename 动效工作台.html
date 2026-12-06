@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>网页动效工作台</title>
+  <link rel="stylesheet" href="界面.css">
+  <script src="动效目录.js" defer></script>
+  <script src="交互.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell header-inner">
+      <a href="#main" class="wordmark">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>动效工作台</span>
+      </a>
+      <a class="guide" href="使用说明.md">使用说明 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <header class="intro">
+      <div><h1>网页动效<span>工作台</span></h1>
+      <p>为标题、按钮和卡片选个合适的动效。先预览手感，再复制到你的页面。</p></div>
+      <div class="library-total"><strong id="total"></strong><span>款离线动效</span></div>
+    </header>
+
+    <div class="bench">
+      <aside class="library" aria-labelledby="library-title">
+        <h2 id="library-title">按组件选择</h2>
+        <label class="visually-hidden" for="group">筛选组件</label>
+        <select id="group"><option value="">全部组件</option></select>
+        <p id="count" class="results" role="status"></p>
+        <div class="effect-list" id="effects" role="group" aria-label="动效列表"></div>
+      </aside>
+
+      <section class="preview" aria-labelledby="effect-name">
+        <div class="preview-head">
+          <div><p class="category" id="category"></p><h2 id="effect-name"></h2></div>
+          <button type="button" class="neutral playback" id="replay"><span aria-hidden="true">↻</span> 重播</button>
+        </div>
+        <div class="stage">
+          <iframe id="preview" title="动效实时预览" sandbox="allow-scripts"></iframe>
+        </div>
+        <p class="hint" id="hint"></p>
+        <div class="preview-footer">
+          <label class="motion-setting"><input id="reduce" type="checkbox"> 模拟减少动态效果</label>
+          <a id="sample" target="_blank" rel="noopener">独立示例 <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="inspector" aria-labelledby="parameter-title">
+        <div class="inspect-head"><h2 id="parameter-title">动效参数</h2><button id="reset" class="text-button" type="button">重置</button></div>
+        <div class="control">
+          <div class="control-head"><label for="duration">播放时长</label><output id="duration-label" for="duration"></output></div>
+          <input type="range" id="duration" min="80" max="1500" step="10">
+        </div>
+        <div class="control">
+          <label for="ease">缓动方式</label>
+          <select id="ease">
+            <option value="cubic-bezier(.22,.72,.25,1)">快速起步，轻柔停下</option>
+            <option value="ease-out">缓出</option>
+            <option value="ease-in-out">缓入缓出</option>
+            <option value="linear">匀速</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="accent">强调色</label>
+          <div class="color-row"><input type="color" id="accent" value="#c4afff"><output id="color-label" for="accent">跟随页面主题</output></div>
+        </div>
+        <div class="export">
+          <button type="button" class="primary" id="copy"><span aria-hidden="true">⧉</span> 复制组件代码</button>
+          <button type="button" id="show-code" class="neutral" aria-controls="source-block" aria-expanded="false">查看代码</button>
+          <p id="copy-state" class="copy-state" role="status"></p>
+        </div>
+      </section>
+    </div>
+
+    <section id="source-block" class="source" hidden>
+      <label for="source">HTML、CSS 与交互代码</label>
+      <textarea id="source" readonly spellcheck="false" rows="12"></textarea>
+    </section>
+    <noscript><p>请启用 JavaScript 使用预览。也可直接打开「动效」目录中的独立示例。</p></noscript>
+    <footer>代码可直接用在 HTML 页面，也可交给 AI 套进现有项目。</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>区块入视</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center;
+  padding: 28px 20px; overflow-x: hidden; background-color: #19172c;
+  background-image:
+    radial-gradient(ellipse at 50% 57%, #59448956, transparent 69%),
+    linear-gradient(#b0a2e111 1px, transparent 1px),
+    linear-gradient(90deg, #b0a2e111 1px, transparent 1px);
+  background-size: auto, 30px 30px, 30px 30px;
+}
+main { width: 100%; display: grid; place-items: center; }
+</style>
+</head>
+<body><main>
+<style>
+[data-wm="scroll-reveal"] {
+  --wm-duration: 420ms;
+  --wm-ease: cubic-bezier(.22,.72,.25,1);
+  --wm-accent: var(--fw-accent, #c4afff);
+  color: var(--fw-ink, #f7f3ff);
+  font: var(--fw-body, 16px)/1.5 var(--fw-font-body, system-ui, sans-serif);
+  text-align: center; width: min(100%, 460px); margin-inline: auto;
+}
+[data-wm="scroll-reveal"] *, [data-wm="scroll-reveal"] *::before, [data-wm="scroll-reveal"] *::after { box-sizing: border-box; }
+[data-wm="scroll-reveal"] [hidden] { display: none !important; }
+[data-wm="scroll-reveal"] :is(h2, p) { margin: 0 0 8px; }
+[data-wm="scroll-reveal"] h2 {
+  font-family: var(--fw-font-display, inherit); font-size: clamp(26px, 8vw, 53px);
+  line-height: 1.12; letter-spacing: -.045em; overflow-wrap: anywhere;
+}
+[data-wm="scroll-reveal"] :is(.tag,.muted,.chip,.destination) { font-size: max(14px, var(--fw-small, 14px)); }
+[data-wm="scroll-reveal"] .tag { color: var(--wm-accent); font-weight: 720; }
+[data-wm="scroll-reveal"] .muted { color: var(--fw-muted, #c5c2da); }
+[data-wm="scroll-reveal"] .tile {
+  display: grid; gap: 5px; width: min(100%, 285px); text-align: left; padding: 16px;
+  border: 1px solid var(--fw-border, #50506e); border-radius: var(--fw-radius, 16px);
+  background: var(--fw-surface, #26263f); color: inherit; text-decoration: none;
+}
+[data-wm="scroll-reveal"] a.tile { margin: 0 auto; }
+[data-wm="scroll-reveal"] .tile strong { font-size: 19px; }
+[data-wm="scroll-reveal"] .tile p { margin: 0; }
+[data-wm="scroll-reveal"] a { color: var(--fw-link, #e0d6ff); }
+[data-wm="scroll-reveal"] :is(button,.action,summary,.chip) {
+  padding: 8px 13px; border-radius: var(--fw-radius, 10px);
+  border: 1px solid var(--fw-control, #77739c); font: inherit;
+}
+[data-wm="scroll-reveal"] :is(button,.action,summary) { min-height: 40px; cursor: pointer; }
+[data-wm="scroll-reveal"] :is(button,.action) {
+  background: var(--fw-action, #d8c8ff); color: var(--fw-on-action, #1e1238);
+  font-weight: 690; text-decoration: none; display: inline-block;
+}
+[data-wm="scroll-reveal"] summary { width: fit-content; max-width: 100%; margin: 0 auto; }
+[data-wm="scroll-reveal"] .chip { display: inline-block; text-decoration: none; }
+[data-wm="scroll-reveal"] .strip { display: flex; gap: 6px; align-items: center; justify-content: center; flex-wrap: wrap; }
+[data-wm="scroll-reveal"] .destination { display: none; margin-top: 12px; color: var(--fw-muted, #c5c2da); }
+[data-wm="scroll-reveal"] .destination:target, [data-wm="scroll-reveal"] .destination:focus { display: block; }
+[data-wm="scroll-reveal"] :focus-visible { outline: 2px solid var(--fw-focus, #d5f38a); outline-offset: 3px; }
+[data-wm="scroll-reveal"] summary::marker { color: var(--wm-accent); }
+[data-wm="scroll-reveal"] :is(button,.chip) { border-color: var(--wm-accent); }
+[data-wm="scroll-reveal"] .lead p { color: var(--wm-accent); }
+
+
+[data-wm="scroll-reveal"] .scrollbox {
+  max-height: 190px; overflow-y: auto; overscroll-behavior: contain;
+  border: 1px solid var(--fw-border, #41415d); border-radius: var(--fw-radius, 16px);
+  background: var(--fw-surface, #24243c);
+}
+[data-wm="scroll-reveal"] .lead { min-height: 208px; padding: 24px; display: grid; place-content: center; }
+[data-wm="scroll-reveal"] [data-enter] { margin: 0 12px 16px; padding: 16px; }
+[data-wm="scroll-reveal"] .arrived { animation: wm-scroll-reveal-in var(--wm-duration) var(--wm-ease); }
+@keyframes wm-scroll-reveal-in {
+  from { transform: translateY(var(--wm-distance, 16px)); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  [data-wm="scroll-reveal"], [data-wm="scroll-reveal"] *, [data-wm="scroll-reveal"] *::before, [data-wm="scroll-reveal"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+<section data-wm="scroll-reveal">
+<div class="scrollbox" tabindex="0" aria-label="滚动示例">
+  <div class="lead"><span class="tag">页面下方</span><p>向下滚动 ↓</p></div>
+  <article class="tile" data-enter><strong>交付当天拿到源码</strong><p>HTML、样式和上线指引一并交付。</p></article>
+</div>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling;
+  if ('IntersectionObserver' in window) {
+    const target = root.querySelector('[data-enter]');
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      target.classList.add('arrived');
+      observer.disconnect();
+    }, { root: root.querySelector('.scrollbox'), threshold: 0.01 });
+    observer.observe(target);
+  }
+})();
+</script>
+
+</main>
+</body>
+</html>
